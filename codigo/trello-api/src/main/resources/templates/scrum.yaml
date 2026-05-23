@@ -1,0 +1,15 @@
+nombrePlantilla: "Scrum Ágil"
+columnas:
+  - { nombre: "Product Backlog", posicion: 0, limite: 0 }
+  - { nombre: "Sprint Backlog", posicion: 1, limite: 10 }
+  - { nombre: "En progreso", posicion: 2, limite: 3 }
+  - { nombre: "Code Review", posicion: 3, limite: 4 }
+etiquetas:
+  - { nombre: "Urgente", color: "#ef4444" }
+  - { nombre: "Mejora", color: "#3b82f6" }
+  - { nombre: "Bug", color: "#f97316" }
+tareasBienvenida:
+  - titulo: "¡Bienvenido a tu Sprint!"
+    descripcion: "Mueve las tareas del Product Backlog al Sprint Backlog para empezar a trabajar."
+    nombreColumna: "Product Backlog"
+    colorFondo: "#1e293b"

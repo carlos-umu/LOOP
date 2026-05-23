@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane fx:id="rootPane"  maxWidth="Infinity" maxHeight="Infinity" styleClass="root-pane" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pds.loop.view.tablero.VentanaSelectableTableroController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="navbar">
+            <padding><Insets bottom="12" left="24" right="24" top="12" /></padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Rectangle arcHeight="8" arcWidth="8" height="28" styleClass="logo-icon" width="28" />
+                <Label styleClass="navbar-brand" text="Loop" />
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Label fx:id="lblNavbarName" style="-fx-text-fill: #94a3b8; -fx-font-size: 13px;" styleClass="navbar-user-greeting" text="Usuario" />
+            
+            <Button fx:id="btnAjustes" styleClass="btn-icon" text="⚙">
+    			<cursor><Cursor fx:constant="HAND" /></cursor>
+			</Button>
+
+            <StackPane fx:id="avatarContainer" styleClass="avatar">
+    			<children>
+        			<Label fx:id="lblAvatarInicial" styleClass="avatar-label" text="C" />
+    			</children>
+    			<cursor><Cursor fx:constant="HAND" /></cursor>
+			</StackPane>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="selector-scroll">
+            <VBox spacing="0">
+
+                <VBox alignment="CENTER" spacing="8">
+                    <padding><Insets bottom="28" left="40" right="40" top="44" /></padding>
+                    <Label fx:id="lblWelcome" styleClass="selector-welcome" text="Bienvenido" />
+                    <Label styleClass="selector-subtitle" text="Selecciona un tablero para continuar" />
+                </VBox>
+
+                <VBox spacing="20">
+                    <padding><Insets bottom="40" left="80" right="80" top="4" /></padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label styleClass="selector-section-label" text="MIS TABLEROS" />
+                        <Separator styleClass="sidebar-separator" HBox.hgrow="ALWAYS" />
+                    </HBox>
+
+                    <FlowPane fx:id="gridTableros" hgap="24" styleClass="selector-grid" vgap="24">
+
+                        <VBox prefHeight="154" prefWidth="256" spacing="0" styleClass="board-tile">
+                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                            <Region prefHeight="6" styleClass="board-tile-bar-blue" />
+                            <VBox spacing="6" VBox.vgrow="ALWAYS">
+                                <padding><Insets bottom="12" left="14" right="14" top="14" /></padding>
+                                <Label styleClass="board-tile-title" text="Proyecto PDS" />
+                                <Label styleClass="board-tile-meta" text="5 listas  ·  12 tarjetas" />
+                                <Separator styleClass="sidebar-separator" />
+                                <Region VBox.vgrow="ALWAYS" />
+                                <Button maxWidth="Infinity" styleClass="board-tile-btn" text="Abrir tablero  →" />
+                            </VBox>
+                        </VBox>
+
+                        <VBox prefHeight="154" prefWidth="256" spacing="0" styleClass="board-tile">
+                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                            <Region prefHeight="6" styleClass="board-tile-bar-orange" />
+                            <VBox spacing="6" VBox.vgrow="ALWAYS">
+                                <padding><Insets bottom="12" left="14" right="14" top="14" /></padding>
+                                <Label styleClass="board-tile-title" text="Tablero 2" />
+                                <Label styleClass="board-tile-meta" text="3 listas  ·  8 tarjetas" />
+                                <Separator styleClass="sidebar-separator" />
+                                <Region VBox.vgrow="ALWAYS" />
+                                <Button maxWidth="Infinity" styleClass="board-tile-btn" text="Abrir tablero  →" />
+                            </VBox>
+                        </VBox>
+
+                        <VBox prefHeight="154" prefWidth="256" spacing="0" styleClass="board-tile">
+                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                            <Region prefHeight="6" styleClass="board-tile-bar-green" />
+                            <VBox spacing="6" VBox.vgrow="ALWAYS">
+                                <padding><Insets bottom="12" left="14" right="14" top="14" /></padding>
+                                <Label styleClass="board-tile-title" text="Tablero 3" />
+                                <Label styleClass="board-tile-meta" text="4 listas  ·  9 tarjetas" />
+                                <Separator styleClass="sidebar-separator" />
+                                <Region VBox.vgrow="ALWAYS" />
+                                <Button maxWidth="Infinity" styleClass="board-tile-btn" text="Abrir tablero  →" />
+                            </VBox>
+                        </VBox>
+
+                        <VBox fx:id="btnNuevoTablero" alignment="CENTER" prefHeight="154" prefWidth="256" spacing="8" styleClass="board-tile-new">
+                            <cursor><Cursor fx:constant="HAND" /></cursor>
+                            <Label styleClass="board-tile-new-plus" text="+" />
+                            <Label styleClass="board-tile-new-label" text="Crear nuevo tablero" />
+                        </VBox>
+
+                    </FlowPane>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="12" styleClass="status-bar">
+            <padding><Insets bottom="5" left="16" right="16" top="5" /></padding>
+            <Label fx:id="lblStatusName" styleClass="status-user" text="Usuario" />
+            <Separator orientation="VERTICAL" styleClass="sidebar-separator" />
+            <Label styleClass="status-online" text="● Online" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

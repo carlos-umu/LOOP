@@ -1,0 +1,15 @@
+nombrePlantilla: "GTD"
+columnas:
+  - { nombre: "Inbox", posicion: 0, limite: 0 }
+  - { nombre: "Próximas acciones", posicion: 1, limite: 0 }
+  - { nombre: "En espera", posicion: 2, limite: 0 }
+  - { nombre: "Algún día", posicion: 3, limite: 0 }
+etiquetas:
+  - { nombre: "Trabajo", color: "#8b5cf6" }
+  - { nombre: "Personal", color: "#ec4899" }
+  - { nombre: "Llamada", color: "#10b981" }
+tareasBienvenida:
+  - titulo: "Vacía tu mente"
+    descripcion: "Anota aquí todo lo que tengas pendiente y luego procésalo a las otras columnas."
+    nombreColumna: "Inbox"
+    colorFondo: "#0f172a"

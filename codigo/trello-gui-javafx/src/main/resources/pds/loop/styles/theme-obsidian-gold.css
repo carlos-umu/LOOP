@@ -1,0 +1,540 @@
+/* ═══════════════════════════════════════════════════════════════
+   theme-obsidian-gold.css — Obsidian & Amber Theme · JavaFX
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. ROOT Y FONDOS (Negro Puro) ── */
+.root-pane {
+    -fx-background-color: #09090b; /* Pitch Black / Zinc 950 */
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+/* Transparencias para los divisores */
+.split-pane { -fx-background-color: transparent; -fx-padding: 0; }
+.split-pane-divider { -fx-background-color: #27272a; -fx-padding: 0 1 0 1; }
+.board-scroll { -fx-background-color: transparent; -fx-background: transparent; -fx-padding: 0; }
+.board-scroll .viewport { -fx-background-color: transparent; }
+
+/* ── 2. NAVBAR ── */
+.navbar {
+    -fx-background-color: #09090b;
+    -fx-border-color: #27272a;
+    -fx-border-width: 0 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 15, 0, 0, 4);
+}
+.navbar-brand { -fx-text-fill: #fafafa; -fx-font-size: 20px; -fx-font-weight: bold; }
+.navbar-section-label { -fx-text-fill: #a1a1aa; -fx-font-size: 11px; -fx-font-weight: bold; }
+
+/* Botones Tableros Navbar */
+.navbar-board-btn {
+    -fx-background-color: #18181b !important;
+    -fx-border-color: #27272a !important;
+    -fx-border-width: 1 !important;
+    -fx-border-radius: 7 !important;
+    -fx-text-fill: #a1a1aa !important;
+    -fx-font-size: 12px;
+    -fx-padding: 5 12 5 12;
+    -fx-cursor: hand;
+}
+.navbar-board-btn:hover { -fx-background-color: #27272a !important; -fx-text-fill: #fafafa !important; -fx-border-color: #fbbf24 !important;}
+.navbar-board-btn-active {
+    -fx-background-color: rgba(245, 158, 11, 0.15) !important;
+    -fx-text-fill: #fbbf24 !important; /* Oro brillante */
+    -fx-font-size: 12px; -fx-font-weight: bold;
+    -fx-background-radius: 7; -fx-padding: 5 12 5 12;
+    -fx-border-color: #f59e0b !important; -fx-border-radius: 7;
+}
+
+.logo-icon { -fx-fill: linear-gradient(to bottom right, #fcd34d, #f59e0b); } /* Dorado */
+.avatar {
+    -fx-background-color: linear-gradient(to bottom right, #f59e0b, #ea580c);
+    -fx-background-radius: 50; -fx-min-width: 34; -fx-min-height: 34;
+}
+.avatar-label { -fx-text-fill: #09090b; -fx-font-size: 14px; -fx-font-weight: bold; } /* Letra negra en avatar dorado */
+
+/* ── 3. BOARD HEADER ── */
+.board-header {
+    -fx-background-color: #09090b;
+    -fx-border-color: #27272a;
+    -fx-border-width: 0 0 1 0;
+}
+.board-title { -fx-text-fill: #fafafa; -fx-font-size: 21px; -fx-font-weight: bold; }
+.owner-label { -fx-text-fill: #a1a1aa; -fx-font-size: 12px; -fx-font-weight: bold; }
+.owner-name { -fx-text-fill: #fbbf24; -fx-font-size: 12px; -fx-font-weight: bold; }
+
+/* ── 4. COLUMNAS (LISTAS) ── */
+.lista-card {
+    -fx-background-color: #18181b; /* Zinc 900 */
+    -fx-background-radius: 12;
+    -fx-border-color: #27272a;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 10, 0, 0, 4);
+}
+.lista-header {
+    -fx-background-color: #09090b;
+    -fx-background-radius: 12 12 0 0;
+    -fx-border-color: #27272a;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 10 12 10 14;
+}
+.lista-title { -fx-text-fill: #fafafa; -fx-font-size: 13px; -fx-font-weight: bold; }
+
+/* Listas Completadas (Verde Esmeralda) */
+.lista-card-done {
+    -fx-background-color: rgba(16, 185, 129, 0.05);
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(16, 185, 129, 0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+}
+.lista-header-done {
+    -fx-background-color: rgba(16, 185, 129, 0.1);
+    -fx-background-radius: 12 12 0 0;
+    -fx-border-color: rgba(16, 185, 129, 0.2);
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 10 12 10 14;
+}
+.lista-title-done { -fx-text-fill: #34d399; -fx-font-size: 13px; -fx-font-weight: bold; }
+
+/* ── 5. TARJETAS ── */
+.tarjeta-card {
+    -fx-background-color: #27272a; /* Zinc 800 */
+    -fx-background-radius: 8;
+    -fx-border-color: #3f3f46;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 10 12 10 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 6, 0, 0, 2);
+}
+.tarjeta-card:hover {
+    -fx-border-color: #fbbf24; /* Hover dorado */
+    -fx-effect: dropshadow(gaussian, rgba(245, 158, 11, 0.3), 10, 0, 0, 3);
+}
+.tarjeta-card-done {
+    -fx-background-color: #27272a;
+    -fx-background-radius: 8;
+    -fx-border-color: #10b981; /* Borde Esmeralda */
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 10 12 10 12;
+}
+
+/* Textos de tareas */
+.tarjeta-card .text-field { -fx-text-fill: #fafafa !important; -fx-font-weight: bold !important; }
+.tarjeta-card-done .text-field { -fx-text-fill: #71717a !important; -fx-strikethrough: true !important; }
+.tarjeta-descripcion { -fx-text-fill: #a1a1aa; -fx-font-size: 11px; }
+
+/* ── 6. CHECKBOXES Y PROGRESO ── */
+.tarjeta-check .box { -fx-background-color: #18181b; -fx-border-color: #52525b; -fx-border-radius: 4; -fx-background-radius: 4; }
+.tarjeta-check:selected .box { -fx-background-color: #10b981; -fx-border-color: #10b981; }
+.tarjeta-check .mark { -fx-background-color: transparent; }
+.tarjeta-check:selected .mark { -fx-background-color: #09090b; } 
+
+.tarjeta-check-item { -fx-text-fill: #a1a1aa; -fx-font-size: 11px; }
+.tarjeta-check-item .box { -fx-background-color: #18181b; -fx-border-color: #52525b; -fx-border-radius: 3; }
+.tarjeta-check-item:selected .box { -fx-background-color: #f59e0b; -fx-border-color: #f59e0b; } /* Tick Dorado */
+.tarjeta-check-item:selected { -fx-strikethrough: true; -fx-text-fill: #71717a !important; }
+.tarjeta-check-item .mark { -fx-background-color: transparent; }
+.tarjeta-check-item:selected .mark { -fx-background-color: #09090b; }
+
+.tarjeta-progress .track { -fx-background-color: #18181b; -fx-background-radius: 4; }
+.tarjeta-progress .bar { -fx-background-color: linear-gradient(to right, #fbbf24, #f59e0b); -fx-background-radius: 4; }
+.tarjeta-progress-label { -fx-text-fill: #a1a1aa; -fx-font-size: 10px; -fx-font-weight: bold; }
+
+.check-danger { -fx-text-fill: #ef4444; -fx-font-size: 12px; -fx-font-weight: bold; }
+.check-danger .box { -fx-background-color: rgba(239, 68, 68, 0.1); -fx-border-color: #ef4444; -fx-border-radius: 4; }
+.check-danger:selected .box { -fx-background-color: #ef4444; -fx-border-color: #ef4444; }
+
+.check-success {
+    -fx-text-fill: #d4af37; /* Dorado metálico */
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-font-style: italic;
+    /* Resplandor dorado para el efecto Obsidian */
+    -fx-effect: dropshadow(three-pass-box, rgba(212, 175, 55, 0.4), 10, 0, 0, 0);
+}
+/* ── 7. FORZAR MENÚS DE OPCIONES ── */
+.panel-configuracion {
+    -fx-background-color: #18181b !important;
+    -fx-border-color: #f59e0b !important; /* Borde ámbar */
+    -fx-border-width: 1 !important;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 15, 0, 0, 4) !important;
+}
+.panel-configuracion .label { -fx-text-fill: #a1a1aa !important; }
+.panel-configuracion .titulo-configuracion { -fx-text-fill: #fbbf24 !important; -fx-font-weight: bold !important; }
+.panel-configuracion .text-field-glass,
+.panel-configuracion .combo-glass,
+.panel-configuracion .drag-colorpicker {
+    -fx-background-color: #09090b !important;
+    -fx-border-color: #3f3f46 !important;
+    -fx-text-fill: #fafafa !important;
+}
+.panel-configuracion .filter-check { -fx-text-fill: #fafafa !important; }
+
+/* ── 8. PANEL DERECHO Y FILTROS ── */
+.panel-scroll {
+    -fx-background-color: #09090b;
+    -fx-background: #09090b;
+    -fx-border-color: #27272a;
+    -fx-border-width: 0 0 0 1;
+}
+.panel-scroll .viewport { -fx-background-color: transparent; }
+.panel-title { -fx-text-fill: #fafafa; -fx-font-size: 15px; -fx-font-weight: bold; }
+.panel-sublabel { -fx-text-fill: #a1a1aa; -fx-font-size: 11px; -fx-font-weight: bold; }
+
+.glass-titled-pane > .title {
+    -fx-background-color: #18181b;
+    -fx-background-radius: 8 8 0 0;
+    -fx-border-color: #27272a;
+    -fx-border-radius: 8 8 0 0;
+}
+.glass-titled-pane > .title > .text { -fx-fill: #fafafa; -fx-font-weight: bold; }
+.glass-titled-pane > .content {
+    -fx-background-color: #09090b;
+    -fx-border-color: #27272a;
+    -fx-border-radius: 0 0 8 8;
+}
+
+.filter-check { -fx-text-fill: #a1a1aa; -fx-font-size: 12px; -fx-cursor: hand; }
+.filter-check .box { -fx-background-color: #18181b; -fx-border-color: #3f3f46; -fx-border-radius: 4; }
+.filter-check:selected .box { -fx-background-color: #f59e0b; -fx-border-color: #f59e0b; } 
+.filter-check .mark { -fx-background-color: transparent; }
+.filter-check:selected .mark { -fx-background-color: #09090b; }
+
+/* ── 9. ZONA DRAG & DROP ── */
+.drag-zone { -fx-background-color: #09090b; -fx-border-color: #3f3f46; -fx-border-style: dashed; -fx-border-radius: 8; }
+.drag-card { -fx-background-color: #18181b; -fx-border-color: #3f3f46; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 10, 0, 0, 3); }
+.drag-card-color-bar { -fx-background-color: linear-gradient(to right, #fbbf24, #f59e0b); }
+.drag-field { -fx-text-fill: #fafafa !important; -fx-prompt-text-fill: #71717a !important; -fx-font-weight: bold; -fx-background-color: #09090b !important; -fx-border-color: #27272a !important; -fx-border-radius: 6 !important; -fx-padding: 6 10 6 10 !important; }
+.drag-textarea { -fx-text-fill: #fafafa !important; -fx-background-color: #09090b !important; -fx-control-inner-background: #09090b !important; -fx-border-color: #27272a !important; -fx-border-radius: 6 !important; -fx-prompt-text-fill: #71717a !important;}
+.drag-textarea .content { -fx-background-color: transparent !important; }
+.drag-textarea .viewport { -fx-background-color: transparent !important; }
+.drag-textarea:focused, .drag-field:focused { -fx-border-color: #f59e0b !important; -fx-effect: dropshadow(gaussian, rgba(245,158,11,0.2), 8, 0, 0, 0) !important; }
+
+/* ── 10. BOTONES ── */
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #f59e0b, #d97706); /* Degradado Oro a Ámbar Oscuro */
+    -fx-text-fill: #09090b; /* Letra negra para máximo contraste */
+    -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 8 18 8 18;
+    -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(245,158,11,0.3), 8, 0, 0, 2); -fx-border-width: 0;
+}
+.btn-primary:hover { -fx-background-color: linear-gradient(to right, #fbbf24, #f59e0b); }
+
+.btn-ghost {
+    -fx-background-color: transparent; -fx-text-fill: #a1a1aa; -fx-font-size: 12px; -fx-background-radius: 8;
+    -fx-padding: 7 14 7 14; -fx-cursor: hand; -fx-border-color: #3f3f46; -fx-border-radius: 8;
+}
+.btn-ghost:hover { -fx-background-color: #27272a; -fx-text-fill: #fafafa; -fx-border-color: #f59e0b; }
+
+.btn-ghost-danger {
+    -fx-background-color: rgba(239, 68, 68, 0.05); -fx-text-fill: #ef4444; -fx-font-size: 12px; -fx-background-radius: 8;
+    -fx-padding: 7 14 7 14; -fx-cursor: hand; -fx-border-color: rgba(239, 68, 68, 0.2); -fx-border-radius: 8;
+}
+.btn-ghost-danger:hover { -fx-background-color: rgba(239, 68, 68, 0.15); -fx-text-fill: #f87171; -fx-border-color: #ef4444;}
+
+/* Botones Compartir / Importar (Estilo Hierro) */
+.btn-compartir {
+    -fx-background-color: #18181b;
+    -fx-text-fill: #a1a1aa !important;
+    -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 7 14 7 14; -fx-cursor: hand;
+    -fx-border-color: #3f3f46; -fx-border-width: 1; -fx-border-radius: 8;
+}
+.btn-compartir:hover { -fx-background-color: #27272a; -fx-text-fill: #fafafa !important; -fx-border-color: #fbbf24; }
+.btn-compartir .graphic { -fx-fill: #a1a1aa; }
+.btn-compartir:hover .graphic { -fx-fill: #fbbf24; }
+
+.btn-icon { -fx-background-color: #18181b; -fx-text-fill: #a1a1aa; -fx-background-radius: 8; -fx-padding: 6 10 6 10; -fx-border-width: 0;}
+.btn-icon:hover { -fx-background-color: #27272a; -fx-text-fill: #fafafa; }
+
+.btn-tarjeta-icon-danger {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(239,68,68,0.5);
+    -fx-font-size: 12px;
+    -fx-padding: 2 6 2 6;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+}
+.btn-tarjeta-icon-danger:hover {
+    -fx-background-color: rgba(239,68,68,0.12);
+    -fx-text-fill: #ef4444; /* Rojo intenso */
+}
+/* ── 11. INPUTS GENERALES ── */
+.text-field-glass, .combo-glass, .drag-colorpicker {
+    -fx-background-color: #18181b;
+    -fx-text-fill: #fafafa;
+    -fx-prompt-text-fill: #71717a;
+    -fx-border-color: #3f3f46;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 7 11 7 11;
+}
+.text-field-glass:focused, .combo-glass:focused {
+    -fx-border-color: #f59e0b;
+    -fx-effect: dropshadow(gaussian, rgba(245,158,11,0.2), 8, 0, 0, 0);
+}
+.combo-glass > .text-field { -fx-background-color: transparent !important; -fx-text-fill: #fafafa !important; }
+
+/* ── 12. LOG AREA Y STATUS BAR ── */
+.log-panel {
+    -fx-background-color: #09090b;
+    -fx-border-color: #27272a;
+    -fx-border-width: 1 0 0 0;
+}
+.log-title { -fx-text-fill: #71717a; -fx-font-size: 11px; -fx-font-weight: bold; }
+.log-area {
+    -fx-background-color: #09090b;
+    -fx-control-inner-background: #09090b;
+    -fx-text-fill: #fbbf24; /* Textos de terminal en Ámbar/Oro */
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 11px;
+}
+.log-area .content { -fx-background-color: #09090b; }
+
+.status-bar {
+    -fx-background-color: #09090b;
+    -fx-border-color: #27272a;
+    -fx-border-width: 1 0 0 0;
+}
+.status-user { -fx-text-fill: #a1a1aa; -fx-font-size: 11px; }
+.status-online { -fx-text-fill: #10b981; -fx-font-size: 11px; -fx-font-weight: bold; }
+
+/* ── 13. SELECTOR DE TABLEROS Y LOGIN ── */
+.selector-welcome { -fx-text-fill: #fafafa; -fx-font-size: 28px; -fx-font-weight: bold; }
+.selector-subtitle { -fx-text-fill: #a1a1aa; -fx-font-size: 14px; }
+.selector-section-label { -fx-text-fill: #71717a; -fx-font-size: 12px; -fx-font-weight: bold; }
+
+.board-tile {
+    -fx-background-color: #18181b; -fx-background-radius: 12; -fx-border-color: #27272a;
+    -fx-border-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 12, 0, 0, 4);
+}
+.board-tile:hover {
+    -fx-border-color: #fbbf24; -fx-translate-y: -3; -fx-effect: dropshadow(gaussian, rgba(245,158,11,0.2), 15, 0, 0, 5);
+}
+.board-tile-title { -fx-text-fill: #fafafa; -fx-font-size: 16px; -fx-font-weight: bold; }
+.board-tile-meta { -fx-text-fill: #a1a1aa; -fx-font-size: 11px; }
+
+/* Colores de las barritas superiores en la ventana Selectora */
+.board-tile-bar-blue { -fx-background-color: #f59e0b; -fx-background-radius: 12 12 0 0; }
+.board-tile-bar-orange { -fx-background-color: #ea580c; -fx-background-radius: 12 12 0 0; }
+.board-tile-bar-green { -fx-background-color: #10b981; -fx-background-radius: 12 12 0 0; }
+.board-tile-bar-violet { -fx-background-color: #a855f7; -fx-background-radius: 12 12 0 0; }
+.board-tile-btn { -fx-background-color: transparent; -fx-text-fill: transparent; -fx-font-size: 12px; -fx-font-weight: bold; -fx-alignment: center-left; -fx-padding: 4 0 0 0; -fx-cursor: hand; }
+.board-tile:hover .board-tile-btn { -fx-text-fill: #fbbf24; }
+
+.login-card {
+    -fx-background-color: rgba(24, 24, 27, 0.95);
+    -fx-background-radius: 20; -fx-border-color: #3f3f46; -fx-border-width: 1.5;
+    -fx-border-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.9), 30, 0, 0, 10);
+}
+.login-title { -fx-text-fill: #fafafa; -fx-font-size: 24px; -fx-font-weight: bold; }
+.login-subtitle { -fx-text-fill: #a1a1aa; -fx-font-size: 13px; }
+.login-link { -fx-text-fill: #fbbf24; -fx-font-size: 12px; }
+.login-link:hover {
+    -fx-text-fill: #f1d592;
+    -fx-underline: true;
+}
+
+.login-link:disabled {
+    -fx-opacity: 0.4;
+    -fx-cursor: default;
+    -fx-text-fill: #888888; /* Color grisáceo mientras espera */
+}
+
+/* Add/Create New styles */
+.add-list-card { -fx-background-color: rgba(24,24,27,0.5); -fx-border-color: #3f3f46; -fx-border-style: dashed; -fx-border-radius: 12; }
+.add-list-card:hover { -fx-background-color: #27272a; -fx-border-color: #fbbf24; }
+.add-list-plus { -fx-text-fill: #71717a; -fx-font-size: 28px; }
+.add-list-card:hover .add-list-plus { -fx-text-fill: #fbbf24; }
+.add-list-label { -fx-text-fill: #a1a1aa; -fx-font-size: 13px; }
+.add-list-card:hover .add-list-label { -fx-text-fill: #fbbf24; }
+
+.board-tile-new { -fx-background-color: rgba(24,24,27,0.5); -fx-border-color: #3f3f46; -fx-border-style: dashed; -fx-border-radius: 12; }
+.board-tile-new:hover { -fx-background-color: #27272a; -fx-border-color: #fbbf24; }
+.board-tile-new-plus { -fx-text-fill: #71717a; -fx-font-size: 32px; }
+.board-tile-new:hover .board-tile-new-plus { -fx-text-fill: #fbbf24; }
+.board-tile-new-label { -fx-text-fill: #a1a1aa; -fx-font-size: 13px; }
+.board-tile-new:hover .board-tile-new-label { -fx-text-fill: #fbbf24; }
+
+/* ── 14. BARRAS DE DESPLAZAMIENTO (SCROLLBARS OBSIDIAN) ── */
+
+.scroll-bar { 
+    -fx-background-color: transparent; 
+}
+.scroll-bar .track-background { 
+    -fx-background-color: transparent; 
+}
+.scroll-bar .track {
+    -fx-background-color: #09090b; /* Fondo negro puro para que se camufle */
+    -fx-background-radius: 4;
+}
+.scroll-bar .thumb {
+    -fx-background-color: #3f3f46; /* Gris carbón para la barra que se arrastra */
+    -fx-background-radius: 4;
+}
+.scroll-bar .thumb:hover {
+    -fx-background-color: #f59e0b; /* ¡Se vuelve oro brillante al pasar el ratón! */
+}
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button { 
+    -fx-background-color: transparent; 
+    -fx-padding: 0; 
+}
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow { 
+    -fx-background-color: transparent; 
+    -fx-shape: " "; 
+    -fx-padding: 0; 
+}
+
+/* Mata el cuadradito blanco que sale en la esquina cuando hay dos barras */
+.scroll-pane .corner {
+    -fx-background-color: transparent;
+}
+/* ── FIX PARA VENTANA SELECTABLE (FONDO BLANCO) ── */
+
+/* 1. Atacamos al ScrollPane por defecto de JavaFX */
+.scroll-pane {
+    -fx-background-color: transparent !important;
+    -fx-background: transparent !important; /* Esto mata el fondo blanco interno */
+    -fx-border-color: transparent !important;
+}
+
+/* 2. El viewport es la "ventana" por la que ves el contenido */
+.scroll-pane > .viewport {
+    -fx-background-color: transparent !important;
+}
+
+/* 3. El contenido dentro del scroll (el FlowPane o VBox que uses) */
+.scroll-pane > .content {
+    -fx-background-color: transparent !important;
+}
+
+/* 4. Por si acaso, forzamos que el fondo de la ventana sea el Obsidian */
+.root {
+    -fx-background-color: #09090b !important;
+}
+
+/* ── FIX PARA EL ÁREA DE DESCRIPCIÓN (TextArea) ── */
+
+/* 1. Fondo de la caja principal */
+.text-area {
+    -fx-background-color: #18181b !important; /* Zinc 900 */
+    -fx-text-fill: #fafafa !important;         /* Blanco roto para el texto */
+    -fx-border-color: #3f3f46 !important;     /* Borde gris oscuro */
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+/* 2. EL CULPABLE: El nodo interno que JavaFX pinta de blanco */
+.text-area .content {
+    -fx-background-color: #18181b !important;
+    -fx-background-radius: 6;
+}
+
+/* 3. Color del texto de ayuda (prompt text) */
+.text-area .prompt-text {
+    -fx-text-fill: #71717a !important;
+}
+
+/* 4. Color del texto que escribes */
+.text-area .text {
+    -fx-fill: #fafafa !important;
+}
+
+/* 5. Estilo cuando haces foco (clic) para escribir */
+.text-area:focused {
+    -fx-border-color: #f59e0b !important; /* Oro brillante */
+    -fx-effect: dropshadow(gaussian, rgba(245, 158, 11, 0.2), 8, 0, 0, 0);
+}
+
+.tarjeta-progress {
+-fx-min-height: 10px;
+}
+
+.tarjeta-progress {
+-fx-background-color: transparent !important;
+-fx-padding: 0 !important;
+}
+/* El carril de fondo */
+.tarjeta-progress .track {
+-fx-background-color: #18181b !important; /* Zinc 900 */
+-fx-background-insets: 0 !important;
+-fx-background-radius: 5 !important;
+}
+/* La barra que se llena */
+.tarjeta-progress .bar {
+-fx-background-color: linear-gradient(to right, #fbbf24, #f59e0b) !important;
+-fx-background-insets: 0 !important;
+-fx-background-radius: 5 !important;
+-fx-padding: 5 !important; /* Esto asegura que tenga grosor */
+}
+/* Eliminar efectos de brillo internos de JavaFX que pueden ocultarla */
+.tarjeta-progress .bar {
+-fx-background-image: null !important;
+}
+
+/* Estilo para marcar errores en campos de texto */
+.text-field-error {
+    -fx-border-color: #ef4444 !important; /* Rojo intenso */
+    -fx-border-width: 2px !important;
+    -fx-border-radius: 5px !important;
+    -fx-background-color: rgba(239, 68, 68, 0.1) !important; /* Fondo rojizo muy sutil */
+}
+
+
+
+
+.sidebar-separator {
+    -fx-background-color: transparent;
+    -fx-border-color: #27272a;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 6 0 6 0;
+}
+
+/* =========================================
+   ESTILOS PARA SUBTAREAS (CHECKLIST)
+   ========================================= */
+.subtarea-item {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #fef3c7; /* Blanco cálido/crema */
+    -fx-padding: 4 6 4 6;   
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+.subtarea-item:hover {
+    -fx-background-color: rgba(212, 175, 55, 0.15); /* Resplandor dorado muy sutil */
+}
+.subtarea-item-done {
+    -fx-text-fill: #64748b; 
+}
+.subtarea-item-done .text {
+    -fx-strikethrough: true; 
+}
+
+/* =========================================
+   MENÚS DESPLEGABLES Y SUBMENÚS (OBSIDIAN)
+   ========================================= */
+.context-menu {
+    -fx-background-color: rgba(9, 9, 11, 0.98); 
+    -fx-background-radius: 8;
+    -fx-border-color: #27272a; 
+    -fx-border-radius: 8;
+    -fx-padding: 5;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.9), 20, 0, 0, 6);
+}
+
+.context-menu .menu-item { -fx-padding: 8 16 8 16; -fx-background-radius: 4; }
+.context-menu .menu-item .label { -fx-text-fill: #fafafa; -fx-font-size: 13px; }
+
+.context-menu .menu-item:focused { -fx-background-color: rgba(245, 158, 11, 0.15); }
+.context-menu .menu-item:focused .label { -fx-text-fill: #fbbf24; }
+
+.context-menu .separator { -fx-padding: 4 0 4 0; }
+.context-menu .separator .line { -fx-border-color: #27272a transparent transparent transparent; }
+
+/* Para que el "Tick" del tema seleccionado sea dorado */
+.radio-menu-item:checked .radio {
+    -fx-background-color: #fbbf24;
+}

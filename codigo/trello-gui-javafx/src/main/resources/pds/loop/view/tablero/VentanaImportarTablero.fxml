@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="320.0" prefWidth="540.0" spacing="25.0" style="-fx-background-color: #1e293b; -fx-border-color: #334155; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pds.loop.view.tablero.VentanaImportarTableroController">
+    <padding>
+        <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
+    </padding>
+    <children>
+
+        <!-- Título con Icono (Icono de descarga/importar) -->
+        <HBox alignment="CENTER" spacing="12.0">
+            <children>
+                <SVGPath content="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" fill="#f59e0b" scaleX="1.2" scaleY="1.2" />
+                <Label text="Importar Tablero" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="22.0" />
+                    </font>
+                </Label>
+            </children>
+        </HBox>
+
+        <!-- Subtítulo -->
+        <Label text="Pega aquí el enlace del tablero al que quieres unirte:" textFill="#94a3b8">
+            <font>
+                <Font size="14.0" />
+            </font>
+        </Label>
+
+        <!-- Zona del Link y el Botón -->
+        <HBox alignment="CENTER" spacing="12.0">
+            <children>
+                <TextField fx:id="txtUrlTablero" prefHeight="45.0" prefWidth="340.0" promptText="loop-app://tablero/..." style="-fx-background-color: #0f172a; -fx-text-fill: #e2e8f0; -fx-border-color: #475569; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                    <font>
+                        <Font size="14.0" />
+                    </font>
+                    <cursor>
+                        <Cursor fx:constant="TEXT" />
+                    </cursor>
+                </TextField>
+                <!-- Botón en tono anaranjado para diferenciarlo de Compartir -->
+                <Button fx:id="btnImportar" mnemonicParsing="false" onAction="#onImportarTablero" prefHeight="45.0" prefWidth="110.0" style="-fx-background-color: #f59e0b; -fx-text-fill: white; -fx-background-radius: 6;" text="Importar">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                    <cursor>
+                        <Cursor fx:constant="HAND" />
+                    </cursor>
+                </Button>
+            </children>
+        </HBox>
+
+        <!-- Mensaje de error (rojo) o éxito (verde) -->
+        <Label fx:id="lblMensaje" text="Error: Enlace no válido" textFill="#ef4444" visible="false">
+            <font>
+                <Font name="System Bold" size="13.0" />
+            </font>
+        </Label>
+
+        <!-- Botón Cerrar -->
+        <Button mnemonicParsing="false" onAction="#onCerrar" style="-fx-background-color: transparent; -fx-text-fill: #64748b;" text="Cancelar">
+            <font>
+                <Font size="13.0" />
+            </font>
+            <cursor>
+                <Cursor fx:constant="HAND" />
+            </cursor>
+        </Button>
+
+    </children>
+</VBox>

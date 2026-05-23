@@ -1,0 +1,27 @@
+name: CI 
+on:
+  push:
+    branches: [ '*' ]
+  pull_request:
+    branches: [ '*' ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4 # <-- v4 es la actual
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4 # <-- v4 es la actual
+        with:
+          java-version: '21'
+          distribution: 'temurin' # Ahora sí lo leerá correctamente
+
+      - name: Build with Maven
+        run: mvn clean install
+        working-directory: ./codigo/trello-api # <-- Ruta corregida (desde la raíz del repo)
+
+      - name: Run tests
+        run: mvn -B test
+        working-directory: ./codigo/trello-api # <-- Ruta corregida

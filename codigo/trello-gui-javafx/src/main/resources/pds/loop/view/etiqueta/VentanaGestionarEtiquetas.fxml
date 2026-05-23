@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<BorderPane prefHeight="450" prefWidth="420" styleClass="root-pane" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pds.loop.view.etiqueta.VentanaGestionarEtiquetasController">
+
+    <!-- NAVBAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="navbar">
+            <padding><Insets bottom="12" left="20" right="20" top="12" /></padding>
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Rectangle arcHeight="8" arcWidth="8" height="24" styleClass="logo-icon" width="24" />
+                <Label styleClass="navbar-brand" text="Loop" />
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- CONTENIDO -->
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="20">
+            <padding><Insets bottom="28" left="36" right="36" top="28" /></padding>
+
+            <!-- TÍTULO -->
+            <VBox spacing="4" alignment="CENTER_LEFT">
+                <Label fx:id="lblTituloTarea" style="-fx-font-size: 18px;" styleClass="board-title" text="Etiquetas - Tarea" />
+            </VBox>
+
+            <!-- ETIQUETAS ASIGNADAS -->
+            <VBox spacing="8" alignment="CENTER_LEFT">
+                <Label styleClass="owner-label" text="Etiquetas asignadas:" />
+                <VBox fx:id="boxAsignadas" spacing="8" style="-fx-background-color: rgba(15,23,42,0.4); -fx-background-radius: 8; -fx-padding: 12; -fx-border-color: rgba(255,255,255,0.05); -fx-border-width: 1; -fx-border-radius: 8;" />
+            </VBox>
+
+            <!-- AÑADIR NUEVA -->
+            <VBox spacing="8" alignment="CENTER_LEFT">
+                <Label styleClass="owner-label" text="Añadir nueva etiqueta:" />
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <ComboBox fx:id="cmbNoAsignadas" maxWidth="Infinity" promptText="Seleccionar etiqueta..." styleClass="combo-glass" HBox.hgrow="ALWAYS" />
+                    <Button fx:id="btnAnadir" mnemonicParsing="false" styleClass="btn-primary" text="Añadir">
+                        <cursor><Cursor fx:constant="HAND" /></cursor>
+                    </Button>
+                </HBox>
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- BOTONES -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="12" style="-fx-border-color: rgba(255,255,255,0.07); -fx-border-width: 1 0 0 0;">
+            <padding><Insets bottom="16" left="24" right="24" top="16" /></padding>
+            <Button fx:id="btnCerrar" mnemonicParsing="false" styleClass="btn-ghost" text="Cerrar"><cursor><Cursor fx:constant="HAND" /></cursor></Button>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,12 @@
+nombrePlantilla: "Kanban Básico"
+columnas:
+  - nombre: "Por hacer"
+    posicion: 0
+    limite: 0
+  - nombre: "En curso"
+    posicion: 1
+    limite: 5
+etiquetas:
+  - { nombre: "Urgente", color: "#ef4444" }
+  - { nombre: "Mejora", color: "#3b82f6" }
+  - { nombre: "Bug", color: "#f97316" }

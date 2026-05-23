@@ -1,0 +1,60 @@
+nombrePlantilla: "Desarrollo de Producto Avanzado"
+columnas:
+  - nombre: "Backlog de Producto"
+    posicion: 0
+    limite: 0
+  - nombre: "Análisis y Diseño"
+    posicion: 1
+    limite: 5
+  - nombre: "En Desarrollo"
+    posicion: 2
+    limite: 3
+  - nombre: "Revisión de Código"
+    posicion: 3
+    limite: 4
+  - nombre: "Testing (QA)"
+    posicion: 4
+    limite: 3
+  - nombre: "Finalizadas"
+    posicion: 5
+    limite: 0
+
+etiquetas:
+  - nombre: "Frontend"
+    color: "#3b82f6"
+  - nombre: "Backend"
+    color: "#10b981"
+  - nombre: "Bug Crítico"
+    color: "#ef4444"
+  - nombre: "Nueva Funcionalidad"
+    color: "#8b5cf6"
+  - nombre: "DevOps / Infra"
+    color: "#f97316"
+  - nombre: "Diseño / UI"
+    color: "#ec4899"
+
+tareasBienvenida:
+  - titulo: "🎯 1. Prioriza tu Backlog"
+    descripcion: "Aquí se acumulan todas las ideas y requerimientos del proyecto. Mantén arriba lo más importante y arrástralo a la derecha cuando vayas a empezar."
+    nombreColumna: "Backlog de Producto"
+    colorFondo: "#1e293b"
+    
+  - titulo: "⚠️ 2. Cuidado con el WIP (Work in Progress)"
+    descripcion: "Observa que las columnas centrales tienen límites (ej: máximo 3 tareas 'En Desarrollo'). Esto sirve para obligar al equipo a terminar tareas antes de empezar otras nuevas."
+    nombreColumna: "Análisis y Diseño"
+    colorFondo: "#0f172a"
+    
+  - titulo: "Implementar Login sin contraseña (OTP)"
+    descripcion: "Tarea de ejemplo. Toca implementar el envío de emails con códigos de 6 dígitos que caducan a los 5 minutos."
+    nombreColumna: "En Desarrollo"
+    colorFondo: null
+    
+  - titulo: "Revisar Pull Request #42"
+    descripcion: "Comprobar que la Arquitectura Hexagonal se está respetando y que los adaptadores no se cuelan en el dominio."
+    nombreColumna: "Revisión de Código"
+    colorFondo: null
+    
+  - titulo: "Pruebas de estrés del Drag & Drop"
+    descripcion: "Tarea de ejemplo para QA. Hay que verificar que mover las columnas muy rápido no rompe el estado de la base de datos."
+    nombreColumna: "Testing (QA)"
+    colorFondo: "#450a0a"

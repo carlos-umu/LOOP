@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="https://logging.apache.org/xml/ns"
+	xsi:schemaLocation="
+                       https://logging.apache.org/xml/ns
+                       https://logging.apache.org/xml/ns/log4j-config-2.xsd">
+
+	<!-- Configuramos appenders, donde el log escribira -->
+	<Appenders>
+		<!-- Appender de consola, se escribira por la consola -->
+		<Console name="CONSOLE">
+			<PatternLayout
+				pattern="[%d{HH:mm:ss}] [%-5level] %logger - %msg%n" />
+		</Console>
+
+	</Appenders>
+
+	<Loggers>
+		<!-- Definimos el log level indica el nivel minimo que se permite -->
+		<Logger name="tds.tpv" level="DEBUG" />
+
+		<!-- Damos de alta los appenders que queremos usar -->
+		<Root level="DEBUG">
+			<AppenderRef ref="CONSOLE" />
+			<!-- Desactivamos el appender de fichero -->
+		</Root>
+
+	</Loggers>
+
+</Configuration>

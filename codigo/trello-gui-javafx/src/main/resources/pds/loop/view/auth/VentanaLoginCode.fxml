@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane  maxWidth="Infinity" maxHeight="Infinity" styleClass="root-pane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pds.loop.view.auth.VentanaLoginCodeController">
+   <children>
+      <VBox alignment="CENTER" fillWidth="false">
+         <children>
+            
+            <VBox alignment="CENTER" maxWidth="400.0" spacing="30.0" styleClass="login-card">
+               <padding>
+                  <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+               </padding>
+               <children>
+                  
+                  <VBox alignment="CENTER" spacing="10.0">
+                     <children>
+                        <Label styleClass="login-title" text="Verifica tu identidad" />
+                        <Label fx:id="lblInfoEmail" styleClass="login-subtitle" text="Introduce el código enviado a tu correo" textAlignment="CENTER" wrapText="true" />
+                     </children>
+                  </VBox>
+                  
+                  <VBox alignment="CENTER" spacing="20.0">
+                     <children>
+                        <VBox alignment="CENTER" spacing="8.0">
+                           <children>
+                              <Label styleClass="sidebar-section-label" text="CÓDIGO DE 6 DÍGITOS" />
+                              <PasswordField fx:id="txtCodigo" accessibleText="Introduce el código de seis dígitos" alignment="CENTER" maxWidth="280.0" prefHeight="50.0" promptText="••••••" styleClass="text-field-glass, login-input">
+                                 <font>
+                                    <Font size="18.0" />
+                                 </font>
+                              </PasswordField>
+                           </children>
+                        </VBox>
+                        
+                        <Button fx:id="btnVerificar" defaultButton="true" maxWidth="1.7976931348623157E308" onAction="#handleVerificar" prefHeight="45.0" styleClass="btn-primary" text="VERIFICAR Y ENTRAR" />
+                     </children>
+                  </VBox>
+                  
+                  <Hyperlink fx:id="linkReenviar" onAction="#handleReenviar" styleClass="login-link" text="¿No recibiste el código? Reenviar" />
+                  
+                  <Label fx:id="lblError" alignment="CENTER" styleClass="check-danger" textAlignment="CENTER" wrapText="true" />
+               </children>
+            </VBox>
+            
+         </children>
+      </VBox>
+   </children>
+</StackPane>

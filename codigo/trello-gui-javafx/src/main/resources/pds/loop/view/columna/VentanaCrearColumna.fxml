@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<BorderPane prefHeight="260" prefWidth="480" styleClass="root-pane" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pds.loop.view.columna.VentanaCrearColumnaController">
+
+    <!-- NAVBAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="navbar">
+            <padding><Insets bottom="12" left="20" right="20" top="12" /></padding>
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Rectangle arcHeight="8" arcWidth="8" height="24" styleClass="logo-icon" width="24" />
+                <Label styleClass="navbar-brand" text="Loop" />
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- CONTENIDO -->
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="20">
+            <padding><Insets bottom="28" left="36" right="36" top="28" /></padding>
+
+            <VBox spacing="4">
+                <Label style="-fx-font-size: 18px;" styleClass="board-title" text="Añadir Columna" />
+            </VBox>
+
+            <VBox spacing="6">
+                <Label styleClass="owner-label" text="Nombre de la columna:" />
+                <TextField fx:id="txtNombre" promptText="Ej: TODO, DOING, DONE..." style="-fx-background-color: rgba(15,23,42,0.7); -fx-background-radius: 8; -fx-border-color: rgba(255,255,255,0.1); -fx-border-width: 1; -fx-border-radius: 8; -fx-text-fill: #e2e8f0; -fx-prompt-text-fill: rgba(148,163,184,0.4); -fx-font-size: 13px; -fx-padding: 9 12 9 12;" styleClass="glass-input" />
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- BOTONES -->
+    <bottom>
+        <VBox spacing="0">
+            <Separator styleClass="sidebar-separator" />
+            <HBox alignment="CENTER_RIGHT" spacing="12">
+                <padding><Insets bottom="16" left="24" right="24" top="16" /></padding>
+                <Button fx:id="btnCancelar" mnemonicParsing="false" styleClass="btn-ghost" text="Cancelar">
+                    <cursor><Cursor fx:constant="HAND" /></cursor>
+                </Button>
+                <Button fx:id="btnGuardar" mnemonicParsing="false" styleClass="btn-primary" text="Crear Columna">
+                    <cursor><Cursor fx:constant="HAND" /></cursor>
+                </Button>
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>
