@@ -1,151 +1,116 @@
-# Loop - Gestión de Proyectos y Tareas
+# Loop · Board-based project & task manager
 
-## Descripción del Proyecto
-Loop es una aplicación para la gestión de proyectos y tareas basada en tableroso. El sistema permite a los usuarios organizar su trabajo mediante tableros, listas y tareas, fomentando la productividad y el trabajo en equipo.
+![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0-6DB33F?logo=springboot&logoColor=white)
+![JavaFX](https://img.shields.io/badge/JavaFX-21-blue)
+![Architecture](https://img.shields.io/badge/Architecture-Hexagonal%20%2B%20DDD-8A2BE2)
+[![CI](https://github.com/carlos-umu/Loop/actions/workflows/pruebas-junit.yaml/badge.svg)](https://github.com/carlos-umu/Loop/actions/workflows/pruebas-junit.yaml)
 
-El proyecto está diseñado e implementado siguiendo **Domain-Driven Design (DDD)** y **Arquitectura Hexagonal**, asegurando una alta mantenibilidad, escalabilidad y un código limpio. Consta de un backend robusto en Java con Spring Boot y una interfaz gráfica de escritorio en JavaFX.
+Loop is a Trello-style project manager built by a team of three for the *Software Design Processes* course at the University of Murcia. It has a **Spring Boot REST API** designed with **Domain-Driven Design and Hexagonal Architecture**, and a **JavaFX desktop client**. Users sign in with a one-time code sent by email, create boards from templates (Scrum, Kanban, GTD), and manage columns, tasks, checklists and labels.
 
-## Características Principales
-- **Gestión de Tableros:** Creación, edición y eliminación de tableros privados o compartidos a través de URLs únicas.
+> 🇪🇸 Loop es un gestor de proyectos por tableros (estilo Trello) desarrollado en equipo para la asignatura de Procesos de Desarrollo de Software (Universidad de Murcia): API REST en Spring Boot con DDD y arquitectura hexagonal, y cliente de escritorio en JavaFX.
 
-- **Listas de Tareas (Columnas):** Organización del flujo de trabajo con reglas configurables (ej. límite de tareas por lista, flujo secuencial obligatorio para tarjetas).
+![Scrum board in Loop](docs/screenshots/04-tablero-scrum.png)
 
-- **Tarjetas Dinámicas:** 
-  - Tarjetas simples para anotaciones y tareas.
-  - Tarjetas con *Checklists* para tareas compuestas.
-  - Asignación de etiquetas personalizadas (con colores) para clasificación y rápido filtrado.
+## Features
 
-- **Trazabilidad:** Historial completo de acciones en cada tablero (trazas de movimientos y cambios realizados por los usuarios).
+- **Passwordless login**: a 6-digit one-time code is emailed to the user and expires after 5 minutes.
+- **Boards from templates**: Scrum, Kanban and GTD templates defined in YAML, or start from scratch.
+- **Columns with rules**: task limits per column and a mandatory sequential flow.
+- **Tasks**: simple tasks and checklist tasks, with coloured labels and filtering.
+- **Sharing**: share a board through a unique URL and import shared boards.
+- **Board locking**: lock a board so no new cards can be added while existing ones can still move.
+- **Activity log**: full history of every change made on a board.
+- **Themes**: three visual themes that can be switched at runtime.
 
-- **Control de Acceso y Bloqueo:** Posibilidad de bloquear temporalmente un tablero, restringiendo la adición de nuevas tarjetas pero permitiendo el movimiento de las existentes.
+## Screenshots
 
-- **Plantillas (Templates):** Creación rápida de tableros a partir de plantillas predefinidas mediante ficheros YAML.
+| Login | One-time code |
+|---|---|
+| ![Login](docs/screenshots/01-login.png) | ![OTP](docs/screenshots/02-verificacion-otp.png) |
+| **Create a board from a template** | **Edit a task** |
+| ![Templates](docs/screenshots/03-crear-tablero-plantillas.png) | ![Edit task](docs/screenshots/05-editar-tarea.png) |
 
-- **Autenticación:** Sistema de login seguro basado en el envío de un código de acceso temporal por correo electrónico (OTP con validez de 5 minutos).
+## Architecture
 
-## Arquitectura y Tecnologías
-La aplicación se divide en dos módulos principales gestionados con **Maven**:
-1. **`trello-api` (Backend):** Desarrollado con **Java** y **Spring Boot**. Expone una API REST, manejando la persistencia mediante **JPA**.
+```text
+codigo/
+├── trello-api/          # Backend · Spring Boot (module loop-core)
+│   └── pds.loop
+│       ├── domain/      # Aggregates, entities, value objects, ports, domain exceptions
+│       ├── application/ # Use cases (TableroServiceImpl, UsuarioServiceImpl)
+│       └── adapters/    # REST endpoints, JPA repositories, SMTP sender, YAML templates
+└── trello-gui-javafx/   # Desktop client · JavaFX (module loop-gui), consumes the REST API
+```
 
-2. **`trello-gui-javafx` (Frontend):** Cliente nativo de escritorio desarrollado con **JavaFX**, encargado de consumir la API REST.
+- **Domain at the centre**: `Tablero` is the aggregate root. It holds columns, tasks and history and enforces the business rules. The domain does not depend on Spring or JPA.
+- **Ports & adapters**: input ports are the use cases. Output ports (`TableroRepository`, `UsuarioRepository`, `EmailSenderPort`, `PlantillaRepository`) are implemented by the JPA, SMTP and YAML adapters.
+- **Architecture is tested**: `ArquitecturaHexagonalTest` uses ArchUnit to fail the build if the domain ever depends on infrastructure.
 
-### Patrones y Diseño (DDD + Arquitectura Hexagonal)
-El núcleo de la aplicación (`domain`) garantiza que la lógica de negocio resida de forma pura en el centro del hexágono:
+## Tech stack
 
-- **Dominio y Reglas de Negocio:** Encapsuladas en agregados, entidades y *Value Objects*. 
+| Area | Technologies |
+|---|---|
+| Backend | Java 21, Spring Boot 4 (Web MVC, Data JPA, Validation, Mail), H2 |
+| Frontend | JavaFX 21, FXML, CSS themes, Jackson |
+| Quality | JUnit 5, Spring Boot Test, ArchUnit (~200 tests), SonarQube, Spotless |
+| CI | GitHub Actions: build and tests on every push |
+| Process | Scrum, Azure DevOps, IBM DOORS, Microsoft Project |
 
-- **Puertos de Entrada (Input Ports):** Casos de uso implementados en la capa `application` (Ej: `TableroService`, `UsuarioService`).
+## Getting started
 
-- **Puertos de Salida (Output Ports):** Contratos e interfaces para la persistencia y servicios externos.
+**Requirements:** JDK 21 and Maven 3.9+.
 
-- **Adaptadores (Adapters):** 
-  - *Primarios (Entrada):* Controladores REST (`TableroEndpoint`, `UsuarioEndpoint`).
+**1. Start the backend:**
 
-  - *Secundarios (Salida):* Implementaciones de JPA (Repositorios y Entidades JPA), envíos de email y lector YAML de plantillas.
+```bash
+cd codigo/trello-api
+# In-memory database (data is lost on restart). Use "bd" to persist to a local H2 file.
+mvn spring-boot:run -Dspring-boot.run.profiles=mem
+```
 
-## Estructura de Clases Relevantes
+The API runs on `http://localhost:8080` and the H2 console is at `/h2-console`.
 
-### 1. Capa de Dominio (`pds.loop.domain`)
-El corazón de la aplicación contiene la lógica de negocio, validaciones y modelos.
+**2. Configure email (needed for the login code):** the backend reads the SMTP credentials from environment variables. They are never stored in the repository.
 
-#### Modelo Principal (`pds.loop.domain.model`)
-- **`Tablero`**: Entidad raíz (Aggregate Root) que contiene listas y tarjetas. Gestiona su propio historial y aplica reglas de negocio .
+```bash
+export LOOP_MAIL_USERNAME="your-account@gmail.com"
+export LOOP_MAIL_PASSWORD="your-gmail-app-password"
+```
 
-- **`ColumnaTareas`**: Entidad que representa una lista de tareas dentro del tablero, con reglas de límites y requerimientos de flujo.
+**3. Start the desktop client** in another terminal:
 
-- **`Tarea` / `TareaSimple` / `TareaChecklist`**: Representación polimórfica de las tarjetas en el sistema.
+```bash
+cd codigo/trello-gui-javafx
+mvn javafx:run
+```
 
-- **`ItemChecklist`**: Elementos individuales que conforman una `TareaChecklist`.
+Sign in with a `@um.es` email address. The domain is a business rule of the project.
 
-- **`Etiqueta`**: Clasificadores para las tarjetas.
+**Run the tests:**
 
-- **`Usuario`**, **`Email`**, **`DetallesCodigo`**: Gestión de usuarios y *Value Objects* para autenticación segura.
+```bash
+cd codigo/trello-api
+mvn test
+```
 
-- **`PlantillaTablero`**, **`ColumnaPlantilla`**, **`TareaPlantilla`**: Modelos estáticos usados para generar tableros mediante archivos YAML.
+## Documentation
 
-#### Puertos y Excepciones
-- **Excepciones de Dominio:** `TableroBloqueadoException`, `LimiteTareasExcedidoException`, `CodigoExpiradoException`, entre otras.
+The project was also used in other courses to practise requirements engineering and planning:
 
-- **Input Ports:** Contratos de servicio como `TableroService`.
+- [Scrum methodology](Documentacion/Metodologia_Scrum_Utilizada.pdf)
+- [Requirements in Azure DevOps](Documentacion/Documento_Requisitos_Extendido_AzureDevOps.pdf)
+- [Requirements in IBM DOORS](Documentacion/Documento_Requisitos_Extendido_DOORS.pdf)
+- [Gantt chart (Microsoft Project)](Documentacion/Documento_Microsoft_Project_Diagrama_De_Gantt.pdf)
 
-- **Output Ports:** Contratos como `TableroRepository`, `UsuarioRepository`, `EmailSenderPort`, y `PlantillaRepository`.
+## Team
 
-### 2. Capa de Aplicación (`pds.loop.application`)
-Orquesta los casos de uso recibiendo comandos/DTOs y delegando en el dominio.
+| | Main contributions |
+|---|---|
+| **Carlos Pérez Pérez** · [@carlos-umu](https://github.com/carlos-umu) | Board, column, task and label CRUD across all layers (REST endpoints, services, JPA persistence), database profiles, the JavaFX API client, the main board, label and task windows, the dark theme and icons, and the README. |
+| **Andrés Marín Pérez** · [@AM4RIN](https://github.com/AM4RIN) | DDD refactoring of the domain, templates and board sharing/import, the DTO hierarchy, the base UI design, and unit and integration tests. |
+| **Pablo Meroño Herranz** · [@Pablomh05](https://github.com/Pablomh05) | The login flow with email codes, simple and checklist tasks, the backend template system, the global theme system, and SonarQube clean-up. |
 
-- **`TableroServiceImpl`**: Lógica de creación de tableros, movimiento de tarjetas, y gestión de columnas.
+The detailed breakdown of each member's work is in [CREDITOS.md](CREDITOS.md).
 
-- **`UsuarioServiceImpl`**: Lógica de generación de OTPs, login de usuarios y verificación de correos.
-
-### 3. Capa de Adaptadores (`pds.loop.adapters`)
-
-- **REST (`adapters.rest`):** Controladores de entrada como `TableroEndpoint` y `UsuarioEndpoint`.
-
-- **JPA (`adapters.jpa`):** Entidades de base de datos (`TableroEntity`, `TareaEntity`, etc.) y adaptadores de repositorio (ej. `TableroRepositoryImpl`).
-
-- **Infraestructura Externa:** `EmailSenderAdapter` para comunicaciones SMTP y `PlantillaRepositoryImpl` para la lectura YAML.
-
-### 4. Interfaz Gráfica (Cliente JavaFX)
-Ubicada en `codigo/trello-gui-javafx`, gestiona la interacción.
-
-- **Cliente API (`pds.loop.view.client`):** `TableroApiClient` para interactuar con el backend usando DTOs (`TableroDtoResponse`, etc.).
-
-- **Controladores de Vista (`pds.loop.view.*`):** Clases que manejan las ventanas de la UI (`VentanaPrincipalController`, etc.).
-
-- **Gestión de Componentes:** `SceneManager` para navegar entre pantallas de manera fluida.
-
-## Requisitos e Instalación
-
-- **Java Development Kit (JDK):** Versión 17 o superior.
-
-- **Maven:** Para compilar, testear y construir el proyecto.
-
-- **Base de Datos:** Preparado por defecto para funcionar y ser persistido según la configuración de los perfiles (`application.properties` o `application-bd.properties`).
-
-## Ejecución del Proyecto
-
-El sistema está compuesto por dos módulos principales que deben iniciarse de forma secuencial para garantizar la correcta conexión del cliente con el servidor. Sigue estos pasos en orden:
-
-1. **Iniciar el Backend (`loop-core`):** Dirígete al módulo del backend, busca la clase `LoopApplication` y ejecuta su método `main`. Esto levantará el servidor de Spring Boot y dejará la API REST lista para recibir peticiones.
-2. **Iniciar el Frontend (`loop-gui`):** Una vez que el backend esté completamente arrancado, ve al módulo de la interfaz gráfica, busca la clase `UILoop` y ejecuta su método `main`. Esto desplegará la ventana inicial de JavaFX de la aplicación.
-
-## Flujo de Uso de la Aplicación
-
-El acceso e interacción con el sistema sigue un flujo intuitivo y enfocado en la seguridad:
-
-1. **Acceso al Sistema (Login):** Al iniciar la interfaz gráfica, la aplicación muestra la pantalla de acceso. El usuario debe introducir su correo electrónico institucional (el sistema valida que pertenezca exclusivamente al dominio `@um.es`) y solicitar el código de acceso.
-2. **Verificación de Identidad:** El sistema envía un código de 6 dígitos al correo proporcionado. El usuario debe introducirlo en la pantalla de verificación para validar su identidad. *Nota: Por motivos de seguridad, este código caduca automáticamente a los 5 minutos.*
-3. **Selección de Tableros (Dashboard):** Una vez autenticado, el usuario accede a su panel personal. En esta vista se muestran todos los tableros vinculados a su cuenta, permitiendo abrir uno existente o crear un nuevo tablero mediante plantillas o desde cero.
-4. **Pantalla Principal (Workspace):** Al entrar a un tablero, se despliega el espacio de trabajo completo. Desde aquí, el usuario puede gestionar columnas, crear y mover tarjetas, aplicar etiquetas personalizadas, interactuar con el panel de control lateral y visualizar el registro (log) de acciones en tiempo real.
-
-## Pruebas y Calidad de Código
-
-El proyecto cuenta con una batería de pruebas de software:
-
-- **Test de Arquitectura Hexagonal:** Validaciones para asegurar que el dominio no conoce la infraestructura (`ArquitecturaHexagonalTest`).
-
-- **Pruebas Unitarias y de Integración:** Verificación exhaustiva de entidades (`TableroTest`), casos de uso (`TableroServiceImplTest`), y repositorios  (`TableroRepositoryIntegrationTest`).
-
-
-## Equipo y Créditos
-*Este proyecto ha sido desarrollado como trabajo práctico.*
-- **[Carlos Pérez Pérez]** - *[carlos.p.p@um.es]*
-- **[Andrés Muñoz Pérez]** - *[andres.m.p@um.es]*
-- **[Pablo Meroño Herranz]** - *[pablo.meronoh@um.es]*
-
-[Haz clic aquí para ver el detalle de la participación de cada miembro del equipo (CREDITOS.md)](CREDITOS.md)
-
-*Profesor Responsable:*
-- **[Jesús Sánchez Cuadrado]** - *[jesusc@um.es]*
-  
-
-## Documentación:
-El proyecto ha sido abordado en distintas asignaturas, tiene distintos documentos con ejemplos de especificación de requisitos y una planificación:
-
-- [Diagrama de Gantt](Documentacion/Documento_Microsoft_Project_Diagrama_De_Gantt.pdf)
-
-- [Requisitos Azure DevOps](Documentacion/Documento_Requisitos_Extendido_AzureDevOps.pdf)
-
-- [Requisitos DOORS](Documentacion/Documento_Requisitos_Extendido_DOORS.pdf)
-
-- [Metodología Scrum](Documentacion/Metodologia_Scrum_Utilizada.pdf)
+Supervised by Prof. Jesús Sánchez Cuadrado, University of Murcia.
